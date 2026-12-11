@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit Board Game · Day 1: The Cash Cycle</title>
+  <meta name="claude:search" content="A 3D board game that trains new auditors through a day of cash fieldwork. The player walks an auditor along an office board, solves a workpaper challenge at each station, follows up with the client's controller in a one-on-one conversation, and gets an end-of-day debrief with a PDF takeaway. Serious game, audit training simulation.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/game3d.css">
+  <link rel="stylesheet" href="css/overview.css">
+  <script type="importmap">
+  { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <header id="hud" hidden>
+    <div class="hud-title"><span class="day">DAY 1</span><span>The Cash Cycle</span></div>
+    <div class="hud-stats">
+      <div class="stat">Task <b id="hud-task">1 / 8</b></div>
+      <div class="stat">Attempts <b id="hud-attempts">0</b></div>
+      <div class="stat">Hours <b id="hud-hours">0.0</b> / 8.0</div>
+      <button class="stat sound-btn" id="btn-sound-hud" type="button"></button>
+    </div>
+  </header>
+
+  <div id="loading" class="overlay"><div class="card small"><div class="spinner"></div><p>Setting up the office…</p></div></div>
+
+  <div id="intro" class="overlay" hidden>
+    <div class="card">
+      <span class="pill">LEVEL 1</span>
+      <h1>Day 1 · The Cash Cycle</h1>
+      <p class="lead">You're a staff auditor on your first day of fieldwork at Lakeview Manufacturing (FYE 12/31/2026). Work through eight cash tasks, in order. Each one has a problem you'll need to handle.</p>
+      <ul class="rules">
+        <li>Pick the best response at each station.</li>
+        <li>A wrong answer explains why and lets you try again, but it costs half an hour.</li>
+        <li>Your attempts are tracked, and you get a final score at the end of the day.</li>
+      </ul>
+      <div class="intro-actions">
+        <button id="btn-pick" class="primary">Choose your auditor</button>
+        <button id="btn-quick" class="primary" hidden>Start the day</button>
+        <button id="btn-change" class="ghost" hidden>Change auditor</button>
+      </div>
+    </div>
+  </div>
+
+  <aside id="picker" hidden aria-label="Choose your auditor">
+    <span class="pill">YOUR AUDITOR</span>
+    <h2>Choose your auditor</h2>
+    <p class="pick-lead">Click a character. Want something closer to you? Use Customize.</p>
+    <div id="picker-grid"></div>
+    <button id="btn-customize" class="link" aria-expanded="false" aria-controls="picker-options">Customize</button>
+    <div id="picker-options" hidden></div>
+    <div class="pick-actions">
+      <button id="btn-pick-back" class="ghost">Back</button>
+      <button id="btn-start" class="primary">Start the day</button>
+    </div>
+  </aside>
+
+  <nav id="steps" hidden aria-label="Today's steps"></nav>
+
+  <div id="prompt" hidden>
+    <div class="prompt-label">Next step</div>
+    <div class="prompt-name" id="prompt-name"></div>
+    <button class="primary" id="btn-go">Begin step</button>
+    <div class="prompt-hint">or click the glowing station on the board</div>
+  </div>
+
+  <div id="banner" hidden>
+    <div class="banner-card">
+      <div class="banner-step" id="banner-step"></div>
+      <div class="banner-name" id="banner-name"></div>
+      <div class="banner-hint">Click to begin</div>
+    </div>
+  </div>
+
+  <aside id="panel" hidden></aside>
+
+  <div id="video" class="overlay" hidden></div>
+
+  <div id="overview" class="overlay" hidden></div>
+
+  <div id="results" class="overlay" hidden></div>
+
+  <script src="levels/cash.js"></script>
+  <script type="module" src="js/game3d.js"></script>
+</body>
+</html>
